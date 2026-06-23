@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<meta charset="UTF-8">
+<title>SMART DIGI TECH MEDIA AI Assistant</title>
+
+<style>
+
+body{
+font-family:Arial,sans-serif;
+margin:0;
+padding:0;
+}
+
+#chatbox{
+width:100%;
+max-width:400px;
+height:500px;
+border:1px solid #ddd;
+border-radius:12px;
+overflow:hidden;
+display:flex;
+flex-direction:column;
+box-shadow:0 5px 15px rgba(0,0,0,.15);
+}
+
+#header{
+background:#0a2540;
+color:white;
+padding:15px;
+font-weight:bold;
+text-align:center;
+}
+
+#messages{
+flex:1;
+overflow-y:auto;
+padding:15px;
+background:#f7f9fc;
+}
+
+.bot{
+background:#e9eef6;
+padding:10px;
+border-radius:10px;
+margin-bottom:10px;
+}
+
+.user{
+background:#d9f5e8;
+padding:10px;
+border-radius:10px;
+margin-bottom:10px;
+text-align:right;
+}
+
+#inputArea{
+display:flex;
+border-top:1px solid #ddd;
+}
+
+#userInput{
+flex:1;
+padding:12px;
+border:none;
+outline:none;
+}
+
+button{
+padding:12px 18px;
+background:#0066ff;
+color:white;
+border:none;
+cursor:pointer;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div id="chatbox">
+
+<div id="header">
+SMART DIGI TECH MEDIA AI Assistant
+</div>
+
+<div id="messages">
+
+<div class="bot">
+Hello 👋
+
+Welcome to SMART DIGI TECH MEDIA.
+
+We offer:
+• eBooks
+• Online Courses
+• Software Solutions
+• Video Training
+• Business Templates
+
+What are you interested in today?
+
+</div>
+
+</div>
+
+<div id="inputArea">
+
+<input
+id="userInput"
+placeholder="Type your message...">
+
+<button onclick="sendMessage()">
+Send
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+let step = 0;
+
+let lead = {
+name:"",
+email:"",
+phone:"",
+interest:""
+};
+
+function addMessage(text,type){
+
+const msg=document.createElement("div");
+
+msg.className=type;
+
+msg.innerHTML=text;
+
+document.getElementById("messages")
+.appendChild(msg);
+
+document.getElementById("messages")
+.scrollTop=
+document.getElementById("messages")
+.scrollHeight;
+
+}
+
+function sendMessage(){
+
+let input=
+document.getElementById("userInput");
+
+let text=input.value.trim();
+
+if(text==="") return;
+
+addMessage(text,"user");
+
+input.value="";
+
+if(step===0){
+
+lead.interest=text;
+
+addMessage(
+"Great choice.<br><br>May I have your full name?",
+"bot"
+);
+
+step=1;
+
+return;
+
+}
+
+if(step===1){
+
+lead.name=text;
+
+addMessage(
+"Thank you.<br><br>Please enter your email address.",
+"bot"
+);
+
+step=2;
+
+return;
+
+}
+
+if(step===2){
+
+lead.email=text;
+
+addMessage(
+"Perfect.<br><br>Please enter your phone number.",
+"bot"
+);
+
+step=3;
+
+return;
+
+}
+
+if(step===3){
+
+lead.phone=text;
+
+addMessage(
+
+"<b>Thank you!</b><br><br>" +
+
+"<b>Name:</b> " + lead.name + "<br>" +
+
+"<b>Email:</b> " + lead.email + "<br>" +
+
+"<b>Phone:</b> " + lead.phone + "<br>" +
+
+"<b>Interest:</b> " + lead.interest +
+
+"<br><br>" +
+
+"Our team will contact you shortly.",
+
+"bot"
+
+);
+
+console.log(lead);
+
+step=4;
+
+return;
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
